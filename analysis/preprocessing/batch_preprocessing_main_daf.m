@@ -26,15 +26,16 @@ op.rereference_method_by_eltype = ...
 
 op.reref_extreme_trim_percent = 50; % during referencing, percentage of 'extreme' channels in group to trim 
 
-% freq_bands_to_extract = {'beta','hg'}; 
-freq_bands_to_extract = {'beta'}; 
+freq_bands_to_extract = {'beta','hg'}; 
+% freq_bands_to_extract = {'beta'}; 
 % freq_bands_to_extract = {'hg'}; 
 
 % ? not used ? 
 op.time_buffer_before_epoch_trial_start = 1; % time buffer in sec before visual onset; ?? gets used in redefine_trial ??
 
 sublist ={...
-     'DM1057';...
+%      'DM1057';...
+     'DM1059';...
      };
 % sublist = {'DM1057'};
 

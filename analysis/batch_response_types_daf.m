@@ -17,12 +17,11 @@ op.max_timecourse_base_ratio = 10;
 op.baseline_method = 'subtract_then_divide'; % options: 'divide_then_subtract','subtract'
 
 subnums = [...
-    1057  
+    1057  ;
+    1059
      ];
 
 % subnums = 1057;
-
-
 
 
 %% set up sub list

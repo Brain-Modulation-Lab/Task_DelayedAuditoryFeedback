@@ -109,7 +109,7 @@ for ichan = 1:nchans
     end
 end
     
-%% speech_events-synced responses
+%% speech_events-synced responses (makes empty resp table column if annotation not yet done)
 cfg = []; 
 cfg.event_types = {'sld_repetition','sld_prolongation','typical_disfluency','disfluency_resolution','error','slowing','distortion','word','syl','speech_epoch'}; % event types to get synced responses for
 cfg.sync_window_sec = [2 2]; 
@@ -119,8 +119,7 @@ cfg.do_baselining = 1; %%% do baselining for these events using baselines from t
     cfg.trials = trials; 
     cfg.baseline_method = op.baseline_method;
     cfg.max_timecourse_base_ratio = op.max_timecourse_base_ratio;
-speech_events = readtable(paths.speech_events,'FileType','Text','Delimiter','tab'); %%% tsv with one row per event
-[resp, op.speech] = event_synced_responses(resp, D_wavpow, speech_events, cfg) ; 
+[resp, op.speech] = event_synced_responses(resp, D_wavpow, paths.speech_events, cfg) ; 
 
 %% cleanup
 resp.sub = cellstr(repmat(op.sub, nchans, 1));

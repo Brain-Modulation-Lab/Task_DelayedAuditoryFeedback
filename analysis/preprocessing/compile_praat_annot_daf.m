@@ -4,9 +4,9 @@
     ..... maybe add 'timing-pair' class - save as X * 2 double array within each trial
 
 %%%% import manual annotations from praaat textgrids into the trial table
-clear
+clear; clc
 
-op.sub = 'DM1057';
+op.sub = 'DM1059';
 op.ses = 'intraop'; 
 op.task = 'daf'; 
 
@@ -61,7 +61,7 @@ trials_beh = renamevars(trials_beh,{'visual_onset','visual_offset','go_beep_onse
                                   {'t_vis_stim_on','t_vis_stim_off','t_aud_go_on'});
 trials_beh = movevars(trials_beh,...
     {'t_vis_stim_on','t_vis_stim_off','t_aud_go_on','t_prod_on','t_prod_off','dur_prod','praat_file_start',...
-    'catch_trial','filename','starts_file_relative'},...
+    'filename','starts_file_relative'},...
     'After',width(trials_beh));
 
 %% save trial table with behavioral annotations

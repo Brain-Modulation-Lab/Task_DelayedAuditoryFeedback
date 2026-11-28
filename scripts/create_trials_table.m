@@ -130,10 +130,6 @@ pairDelay_block = delay_vals(dIdx(:));
                     n_instances_of_each_mini_block = size(ds_trials,1) / numel(base_mini_order); % repeat the mini-block order sequence to fill out the block
                     base_mini_order = repmat(base_mini_order, n_instances_of_each_mini_block, 1);  
 
-               
-
-
-
                     if isfield(cfg,'randomize_miniblock_order') && cfg.randomize_miniblock_order
                         n_mini_blocks = cfg.mini_blocks_per_block;
 
@@ -159,11 +155,6 @@ pairDelay_block = delay_vals(dIdx(:));
                     else
                         delays_to_conform_to = base_mini_order;
                     end
-
-
-
-
-
                     
                     for itrial = 1:size(ds_trials,1)
                         thisdelay = delays_to_conform_to(itrial);

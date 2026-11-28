@@ -4,7 +4,7 @@
   % loaded data must include resp, subs, and op (which includes epoch table that was used for time warping)
 % 
 % paths = set_paths_daf(); load([paths.results, filesep, 'resp_all_subjects_beta.mat']) % load data
-% paths = set_paths_daf(); load([paths.results, filesep, 'resp_all_subjects_hg.mat'])
+paths = set_paths_daf(); load([paths.results, filesep, 'resp_all_subjects_hg.mat']) 
 
 % close all
 
@@ -17,11 +17,6 @@ op.analyze_tuned_elcs_only = 0;
 op.min_events_per_elc = 1;  % Minimum number of occurrences of a specific event type required for an electrode's average trace to be included in regional aggregation
 op.min_elcs_per_region = 1; 
 
-
-
-%% Trial condition for grouping trials
-%     op.sort_cond = ''; % plot all trials averaged as a single timecourse without sorting
-    op.sort_cond = 'delay';       op.sort_cond_vals = [0, 50, 228]; 
 
 %% parameter for filtering out which electrodes to plot
 % op.tuning_param = 'p_min_stim_prep_prod';
@@ -43,10 +38,12 @@ op.tuning_param = 'p_prod';
 %%%% set specification for traces to plot
 % event names used in DM1057 speech events table include: 'sld_repetition','sld_prolongation','typical_disfluency','disfluency_resolution','error','slowing','distortion'
 
+% delays_included = {0 50 228}; 
+delays_included = {228}; 
 evspec = {...
-    {},         {{'type','sld_repetition'},{'delay',228}},  {};...
-    'sentence, delay=228', {{'type','speech_epoch'},{'delay',228}},      {};...
-    {},         {{'type','word'},{'delay',0}},                {};...
+    {},                    {{'type','sld_repetition'},{'delay',delays_included}},  {};...
+    'sentence', {{'type','speech_epoch'},{'delay',delays_included}},      {};...
+    {},                     {{'type','word'},{'delay',delays_included}},                {};...
     };
 
 op.trace_spec = table(evspec(:,1), evspec(:,2), evspec(:,3),'Variablename',{'name','spec','color'}); 
@@ -64,5 +61,4 @@ op.errorbar_alpha = 0.2; % Controls the transparency (FaceAlpha) of the shaded S
 
 %% ============ CALL MAIN FUNCTION ============
 op.resptab_varname = 'speech'; % event-synced responses are in resp.disf and timing is in subs.disf
-[synced_resp, op_out] = ...
-    plot_event_synced_resp(resp, subs, op);
+[synced_resp, op_out] = plot_event_synced_resp(resp, subs, op);
