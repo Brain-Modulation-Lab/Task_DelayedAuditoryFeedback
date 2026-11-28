@@ -60,7 +60,6 @@ else % analysis computers - need to add more paths
         % paths.spm;... %%%% 
         paths.fieldtrip_code;... % needed for preproc step A04
         paths.ieeg_ft_funcs_am;...
-        [paths.ieeg_ft_funcs_am, filesep, 'preprocessing'];...
         paths.bml
     };
 %%
@@ -81,6 +80,7 @@ paths_to_add = [analayis_paths;...
     ];
 
  addpath(paths_to_add{:});
+ if exist('ieeg_am_defaults.m','file'); ieeg_am_defaults(); end
 
 
 
