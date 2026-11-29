@@ -26,7 +26,7 @@ else % analysis computers - need to add more paths
             paths.code = 'C:\docs\code'; 
             paths.data = 'Y:\DBS'; % mapped drive
             paths.task       = [paths.code, filesep, 'Task_DelayedAuditoryFeedback']; 
-            paths.bml = [paths.code, filesep, 'bml']; % RM Richardson lab toolbox
+            paths.bml = [paths.code, filesep, 'bml']; % RM Richardson lab toolbox; just for reference, don't add to path
 
         case    'NSSBML01' % Turbo - used via remote desktop protocol
             paths.code = 'Y:\Documents\Code'; 
@@ -60,7 +60,6 @@ else % analysis computers - need to add more paths
         % paths.spm;... %%%% 
         paths.fieldtrip_code;... % needed for preproc step A04
         paths.ieeg_ft_funcs_am;...
-        paths.bml
     };
 %%
 
@@ -99,12 +98,7 @@ if add_analysis_paths
     if ~contains(path,[paths.fieldtrip_code, filesep, 'connectivity'])
         ft_defaults()
     end
-    
-    % if bml_defaults hasn't been run in this session or needs to be rurn, run it
-    if ~contains(path,[paths.bml, filesep, 'anat'])
-        bml_defaults()
-    end
-    
+
     addpath(fileparts(which('anova1'))); % make sure Matlab stats toolbox is on top, so that it's not superseded by fieldtrip/external/stats
     
     set(0, 'DefaultTextInterpreter', 'none')
