@@ -5,7 +5,7 @@
 %   -preprocessing steps through A08 (raw fieldtrip) and B06 (ecog localizations) 
 %   -processing step A18 - behavioral annotations - syllable timing, accuracy, and stop responses
 %   -manual artifacts file saved - use annotate_manual_ephys_artifacts.m
-%   -repos on path: bml, ieeg_ft_funcs_am
+%   -repos on path: ieeg_ft_funcs_am
 
 clear
 
@@ -34,7 +34,7 @@ freq_bands_to_extract = {'beta','hg'};
 op.time_buffer_before_epoch_trial_start = 1; % time buffer in sec before visual onset; ?? gets used in redefine_trial ??
 
 sublist ={...
-%      'DM1057';...
+     'DM1057';...
      'DM1059';...
      };
 % sublist = {'DM1057'};

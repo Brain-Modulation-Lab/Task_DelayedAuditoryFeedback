@@ -12,7 +12,8 @@ op.resp_vars_to_copy = {'rspv','bad_elc','p_min_stim_prep_prod',...
     'p_stim_delay','p_prep_delay','p_prod_delay', ...
     }; 
 
-op.sort_cond = 'delay'; op.sort_cond_vals = {0 50 228}; 
+% op.sort_cond = 'delay'; op.sort_cond_vals = {0 50 228}; 
+op.sort_cond = 'delay_cond';       op.sort_cond_vals = {'zero','low','high'}; 
 
 
 % % % % % % analyze coherence at these freq bands
@@ -21,9 +22,10 @@ op.sort_cond = 'delay'; op.sort_cond_vals = {0 50 228};
 % op.freqs = round(logspace(log10(70), log10(150), 6)); 
 op.freqs = round(logspace(log10(1), log10(150), 50),1); 
 
-% analyze coherence between these regions
-op.regions_to_analyze = {'IFG/IFS','Thal','STN'}; 
-% op.regions_to_analyze = {'SMC','Thal','STN'}; 
+%%%%%%%%% analyze coherence between these regions
+% op.regions_to_analyze = {'IFG/IFS','Thal','STN'}; 
+% op.regions_to_analyze = {'MTG','Thal','STN'}; 
+op.regions_to_analyze = {'STG','Thal','STN'}; 
 % op.regions_to_analyze = {'STG','MTG','SMC'}; 
 % op.regions_to_analyze = {'OFC','Thal'}; % small number of pairs - for running fast + debugging 
 

@@ -14,7 +14,9 @@ op.tuning_param = 'p_prod_delay';
 
 
 %%%%%%%%%%%% select trial sort cond values.... 'sort_cond' is only meant for reference here, as this param was already specified by the analysis function
-op.sort_cond = 'delay'; op.sort_cond_vals = {0 50 228}; 
+% op.sort_cond = 'delay_cond';       op.sort_cond_vals = {'zero','low','high'}; 
+% op.sort_cond = 'delay_cond';       op.sort_cond_vals = {'zero','low'}; 
+op.sort_cond = 'delay';       op.sort_cond_vals = {0,50}; 
 
 
 %%%%%%%%% select sync event - we are not timewarping for coherence
@@ -36,9 +38,9 @@ op.yscale_mode = 'equal'; %  rectangles all have identical height; this means th
 % … if zscore_base is selected, then you  must also include op.zscore_base_window - a 2-value vector specifying the baseline window
 % ……… base window is relative to zero time point within trials, so e.g. [-2 0] would mean, if sync time is speech onset, that base starts 2sec before speech and ends right at speech
 %
-% op.norm_method = 'none'; 
+op.norm_method = 'none'; 
 % op.norm_method = 'zscore_atanh'; % 
-op.norm_method = 'zscore_base'; op.zscore_base_window = [-3.4 -2.9]; % must customize base window depending on the sync time you're plotting.... in daf, -3.4 -2.9 from speech onset covers ~baseline pre-stim
+% op.norm_method = 'zscore_base'; op.zscore_base_window = [-3.4 -2.9]; % must customize base window depending on the sync time you're plotting.... in daf, -3.4 -2.9 from speech onset covers ~baseline pre-stim
 
 op.freq_range = []; % plot all saved freqs
 % op.freq_range = [3 150]; % only plot freqs in this range (hz) 
@@ -64,15 +66,15 @@ op.smooth_timecourse_method = 'mean';
 % % % 'permute_subj_and_elc': Computes 68% confidence intervals via two-level hierarchical bootstrap (resampling subjects, then resampling electrodes from both regions within each drawn subject) and runs the within-subject label-shuffle cluster permutation test.
 %
 % op.significance_method = 'compare_subject_means'; % only usable with multiple subjects
-% op.significance_method = 'lme_with_subj_elc_covariates'; 
+op.significance_method = 'lme_with_subj_elc_covariates'; 
 % op.significance_method = 'permute_subj'; op.n_perms = 100; 
-op.significance_method = 'permute_subj_and_elc'; op.n_perms = 50; 
+% op.significance_method = 'permute_subj_and_elc'; op.n_perms = 50; 
 
 
 
 op.canon_bands = {...
 %     'Delta',[0.5 4],...
-    'Theta', [4 8],... 
+%     'Theta', [4 8],... 
 %     'Alpha', [8 12],...
     'Beta', [12 30],...
 %     'Low_Gamma', [30 70],...
